@@ -12,7 +12,7 @@ if ! oc wait -n "$NS" --for=delete pod -l app.kubernetes.io/name=showroom --time
     exit 1
 fi
 
-if ! oc patch -n "$NS" deploy/showroom --patch='{"spec":{"template":{"spec":{"initContainers": [{"name": "git-cloner","env": [{"name": "GIT_REPO_URL", "value": "https://github.com/loungeplus/openshift-ops"}, {"name": "GIT_REPO_REF", "value": "main"}]}]}}}}'; then
+if ! oc patch -n "$NS" deploy/showroom --patch='{"spec":{"template":{"spec":{"initContainers": [{"name": "git-cloner","env": [{"name": "GIT_REPO_URL", "value": "https://github.com/loungeplus/openshift-ops"}, {"name": "GIT_REPO_REF", "value": "261217"}]}]}}}}'; then
     echo "ERROR: Failed to patch the Showroom deployment. Replicas remain at 0."
     exit 1
 fi
