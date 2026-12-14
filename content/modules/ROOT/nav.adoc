@@ -1,5 +1,6 @@
 * xref:index.adoc[Setup & Overview]
 * xref:05-debugging-troubleshooting.adoc[Debugging & Troubleshooting]
+* xref:06-gitops.adoc[GitOps]
 * xref:09-observability.adoc[Observability & Logging]
 * xref:10-performance-tuning.adoc[Performance Tuning]
 * xref:13-openshift-lightspeed.adoc[Lightspeed]
