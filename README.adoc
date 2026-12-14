@@ -6,7 +6,7 @@ OpenShift Ops Day Roadshow コンテンツの日本語訳＋カスタム版の�
 
 [source,bash,role=execute,subs="attributes"]
 ----
-curl -sSL https://raw.githubusercontent.com/loungeplus/openshift-ops/refs/heads/main/translation.sh | bash
+curl -sSL https://raw.githubusercontent.com/loungeplus/openshift-ops/refs/heads/261217/translation.sh | bash
 ----
 
 
