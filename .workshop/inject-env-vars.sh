@@ -142,12 +142,7 @@ fi
 
 echo "=== Antora injection complete ==="
 
-# ==============================================================================
-# Generate ui-config.yml with conditional tabs based on enabled modules
-# OCP Console and Terminal are always shown (base workloads)
-# RHACS, ArgoCD, Developer Hub are conditional on their module flags
-# ==============================================================================
-echo "=== Generating ui-config.yml with conditional tabs ==="
+echo "=== Generating ui-config.yml with three workshop tabs ==="
 
 UI_CONFIG="${REPO_DIR}/ui-config.yml"
 DOMAIN="${ROUTE_SUBDOMAIN:-}"
@@ -174,34 +169,10 @@ tabs:
   - name: Terminal
     path: /wetty
     port: 443
-UIEOF
-
-# Add RHACS tab if security module is enabled
-if [ "${MODULE_ENABLE_SECURITY:-true}" = "true" ]; then
-cat >> "$UI_CONFIG" <<UIEOF
-
-  - name: RHACS
-    url: 'https://central-stackrox.${DOMAIN}'
-UIEOF
-fi
-
-# Add ArgoCD tab if ACM or GitOps module is enabled
-if [ "${MODULE_ENABLE_ACM:-true}" = "true" ] || [ "${MODULE_ENABLE_GITOPS:-true}" = "true" ]; then
-cat >> "$UI_CONFIG" <<UIEOF
 
   - name: ArgoCD
     url: 'https://openshift-gitops-server-openshift-gitops.${DOMAIN}'
 UIEOF
-fi
-
-# Add Developer Hub tab if devhub module is enabled
-if [ "${MODULE_ENABLE_DEVHUB:-true}" = "true" ]; then
-cat >> "$UI_CONFIG" <<UIEOF
-
-  - name: Developer Hub
-    url: 'https://backstage-developer-hub-backstage.${DOMAIN}'
-UIEOF
-fi
 
 # Copy to served location
 cp "$UI_CONFIG" /showroom/www/ui-config.yml 2>/dev/null || true
