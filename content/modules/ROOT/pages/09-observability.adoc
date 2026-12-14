@@ -1,14 +1,14 @@
-= 可視性とログ記録
+= 可観測性とロギング
 :page-toclevels: 1
 
 **所要時間:** 35〜40 分 +
-**形式:** ハンズオンでの可視性構成
+**形式:** ハンズオンでの可観測性構成
 
 include::partial$console-access.adoc[]
 
 == シナリオ
 
-お使いのクラスターで何らかの異常が発生しています。どうやってそれを確認しますか？どこを見ればよいでしょうか？もしそれを30秒以内に答えることができない場合、可視性（Observability）スタックはまだ本番環境の準備ができていません。
+お使いのクラスターで何らかの異常が発生しています。どうやってそれを確認しますか？どこを見ればよいでしょうか？もしそれを30秒以内に答えることができない場合、可観測性（Observability）スタックはまだ本番環境の準備ができていません。
 
 このモジュールでは、すでに稼働しているメトリクスとアラート（Prometheus、Alertmanager）を調査し、ログを実際に検索できるようにログパイプライン（Loki、Vector）をセットアップし、サービス間のリクエストを追跡するための分散トレーシング（OpenTelemetry、Tempo）をデプロイします。
 
@@ -598,7 +598,7 @@ image::otel-trace-detail.png[Trace detail view showing GET /api/weather span wit
 
 == クリーンアップとまとめ
 
-デプロイした可視性リソースを削除します。Prometheus モニタリングスタックは組み込みのため、クリーンアップは不要です。
+デプロイした可観測性リソースを削除します。Prometheus モニタリングスタックは組み込みのため、クリーンアップは不要です。
 
 [source,bash,role="execute"]
 ----
@@ -616,7 +616,7 @@ bash <(curl -sL https://raw.githubusercontent.com/rhpds/openshift-days-ops-showr
 * OpenTelemetry トレーシングパイプライン (Tempo + OTel Collector) をデプロイする方法
 * コンソールで分散トレースを表示する方法
 
-メトリクス、ログ、トレースを組み合わせることで、**可視性の3つの柱 (Three Pillars of Observability)** が完成します。それぞれがクラスターとワークロードに関する異なる質問に答えてくれます。
+メトリクス、ログ、トレースを組み合わせることで、**可観測性の3つの柱 (Three Pillars of Observability)** が完成します。それぞれがクラスターとワークロードに関する異なる質問に答えてくれます。
 
 **主要な運用コマンド:**
 
